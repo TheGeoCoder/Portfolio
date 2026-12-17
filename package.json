@@ -1,0 +1,27 @@
+{
+  "name": "thegeocoder-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Muhammed Jasim A. S. — TheGeoCoder",
+  "main": "index.html",
+  "scripts": {
+    "build": "esbuild js/analytics.js --bundle --format=esm --outfile=js/analytics.bundle.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheGeoCoder/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/TheGeoCoder/Portfolio/issues"
+  },
+  "homepage": "https://github.com/TheGeoCoder/Portfolio#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

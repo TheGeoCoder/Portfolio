@@ -1,11 +1,18 @@
 # Only the files used by the public portfolio belong in this repository.
 /*
 !/.gitignore
+!/.vade-report
 !/index.html
+!/package.json
+!/package-lock.json
+!/vercel.json
 !/css/
 !/js/
 !/assets/
 !/Hero_section_Frames/
+
+# Node modules
+node_modules/
 
 /css/*
 !/css/*.css
