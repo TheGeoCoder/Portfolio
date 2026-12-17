@@ -1,0 +1,56 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Anton;
+  src: url("../assets/fonts/anton.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #090909;
+  --surface: #111111;
+  --ink: #f6f4ef;
+  --body: #c0bfbe;
+  --subtle: #a4a3a1;
+  --edge: #2a2a2a;
+  --stroke: #474746;
+  --accent: #ff772e;
+  --accent-ink: #ff883e;
+  --display: Anton, Impact, "Arial Narrow", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --gutter: clamp(1.25rem, 6.1vw, 9.5rem);
+  --max: 94rem;
+  --header: clamp(4.8rem, 6.8vw, 6.5rem);
+  --space: clamp(5rem, 9vw, 10rem);
+  --easing: cubic-bezier(.22,.78,.18,1);
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --paper: #f4f2eb;
+  --surface: #eae8e0;
+  --ink: #161616;
+  --body: #41403e;
+  --subtle: #625f5b;
+  --edge: #d5d3ca;
+  --stroke: #afaca4;
+  --accent: #ff7229;
+  --accent-ink: #b93a00;
+}
+@media (max-width: 1100px) {
+  :root { --gutter: 5vw; }
+}
+@media (max-width: 760px) {
+  :root { --gutter: max(1.2rem, 6vw); --header: 4.25rem; }
+}

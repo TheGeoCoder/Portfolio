@@ -1,0 +1,22 @@
+# Only the files used by the public portfolio belong in this repository.
+/*
+!/.gitignore
+!/index.html
+!/css/
+!/js/
+!/assets/
+!/Hero_section_Frames/
+
+/css/*
+!/css/*.css
+/js/*
+!/js/*.js
+/assets/*
+!/assets/cover.jpg
+!/assets/favicon.svg
+!/assets/fonts/
+/assets/fonts/*
+!/assets/fonts/*.woff2
+!/assets/fonts/*-license.txt
+/Hero_section_Frames/*
+!/Hero_section_Frames/ezgif-frame-*.jpg
