@@ -8,6 +8,8 @@
   const studies = Array.from(layout.querySelectorAll('article'));
   const images = studies.map(article => article.querySelector('.figure'));
   const timeline = document.querySelector('.timeline');
+  const dates = [...timeline.querySelectorAll('.mono')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = document.querySelector('#expertise');
   const globe = skills.querySelector('canvas');
   const ctx = globe.getContext('2d');
@@ -123,14 +125,27 @@
     schedule();
   }
 
+  function lightTimeline() {
+    const box = timeline.getBoundingClientRect();
+    if (box.top > innerHeight || box.bottom < 0) return;
+
+    // Follow the actual date centers, including when badges wrap on small screens.
+    const stops = dates.map(date => {
+      const {top, height} = date.getBoundingClientRect();
+      return top + height / 2;
+    });
+    const end = stops[stops.length - 1];
+    const cursor = still.matches ? end : Math.min(innerHeight * .62, end);
+    const progress = Math.max(0, cursor - stops[0]);
+    timeline.style.setProperty('--progress', progress + 'px');
+    stops.forEach((stop, i) => timeline.children[i].classList.toggle('reached', stop <= cursor));
+  }
+
   function render() {
     busy = false;
     if (pinned) showStudy();
     drawGlobe();
-    const horizon = innerHeight * .6;
-    for (const item of timeline.children) {
-      item.classList.toggle('reached', reduced || item.getBoundingClientRect().top <= horizon);
-    }
+    lightTimeline();
     if (reduced) return;
 
     for (const el of entries) {
@@ -149,6 +164,7 @@
   }
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
+  still.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   new MutationObserver(palette).observe(root, { attributes:true, attributeFilter:['data-theme'] });
   new MutationObserver(configure).observe(root, {attributes:true, attributeFilter:['class']});

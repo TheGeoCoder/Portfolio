@@ -50,6 +50,11 @@
     </symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="peaks" viewBox="0 0 24 24"><path d="m2 20 8-16 5 10 3-5 5 11zm5-10 3 2 3-2"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -59,7 +64,7 @@
         <a href="#hero" aria-current="location">Home</a>
         <a href="#projects">Projects</a>
         <a href="#expertise">Expertise</a>
-        <a href="#experience">Experience</a>
+        <a href="#journey">Journey</a>
         <a class="mobile-contact" href="#connect">Contact</a>
       </nav>
       <div class="tools">
@@ -216,40 +221,58 @@
       </div>
     </section>
 
-    <section id="experience" class="section" aria-labelledby="path-title">
-      <div class="wrap split">
+    <section id="journey" class="section" aria-labelledby="path-title">
+      <div id="experience" class="wrap split">
         <header class="heading" data-reveal>
-          <p class="kicker">03 / Education &amp; training</p>
-          <h2 id="path-title">Experience<span>.</span></h2>
+          <p class="kicker">03 / Education &amp; experience</p>
+          <h2 id="path-title">Journey<span>.</span></h2>
         </header>
-        <ol class="timeline">
-          <li data-reveal>
-            <p class="mono">2024 – Present</p>
+        <ol class="timeline" role="list">
+          <li>
+            <div class="milestone">
+              <span class="mono">2024 – Present</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Education</span>
+            </div>
             <h3>Integrated M.Sc. in Geology</h3>
             <p>Christ College (Autonomous), Irinjalakuda, Kerala</p>
           </li>
-          <li data-reveal>
-            <p class="mono">May – Jul 2026</p>
+          <li>
+            <div class="milestone">
+              <span class="mono">May – Jul 2026</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#flask"/></svg>Research Internship</span>
+            </div>
             <h3>Summer Research Intern</h3>
             <p>Physical Research Laboratory, Ahmedabad · Dr. Naveen Chauhan</p>
           </li>
-          <li data-reveal>
-            <p class="mono">Apr – May 2026</p>
+          <li>
+            <div class="milestone">
+              <span class="mono">Apr – May 2026</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>Professional Training</span>
+            </div>
             <h3>Advanced GIS &amp; remote sensing</h3>
             <p>Ecospatial Lab · 20 days of practical training</p>
           </li>
-          <li data-reveal>
-            <p class="mono">Feb 2026</p>
+          <li>
+            <div class="milestone">
+              <span class="mono">Feb 2026</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#peaks"/></svg>Fieldwork</span>
+            </div>
             <h3>Dharwar Craton field training</h3>
             <p>Hassan, Karnataka · Lithology and structural mapping</p>
           </li>
-          <li data-reveal>
-            <p class="mono">Apr – May 2025</p>
+          <li>
+            <div class="milestone">
+              <span class="mono">Apr – May 2025</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>Professional Training</span>
+            </div>
             <h3>GIS analysis</h3>
             <p>Geological Survey of India Training Institute, Hyderabad</p>
           </li>
-          <li data-reveal>
-            <p class="mono">Jan &amp; May 2025</p>
+          <li>
+            <div class="milestone">
+              <span class="mono">Jan &amp; May 2025</span>
+              <span class="category"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Workshops</span>
+            </div>
             <h3>Python for geology and ML for oil &amp; gas</h3>
             <p>GEM 2025 Workshop · Edvantage Learning · Intel AI for All</p>
           </li>
