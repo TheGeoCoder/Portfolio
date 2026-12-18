@@ -127,9 +127,24 @@
               <p>I built a practice app for IIT JAM Geology with 1,065 questions from past exams. Students can take timed mock tests or practise by topic.</p>
               <a class="btn solid" href="https://iit-jam-geology-pyq.vercel.app/" target="_blank" rel="noopener noreferrer">Open Strata <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
             </article>
+            <article id="petrovision" data-reveal>
+              <div class="figure" aria-hidden="true"><svg data-figure="minerals" viewBox="0 0 600 320"></svg></div>
+              <p class="byline mono"><b>02</b> Computer vision <span>2026 · Ongoing</span></p>
+              <h3>PetroVision AI</h3>
+              <p>I trained a neural network to identify five minerals from paired microscope images of the same grain under plane-polarized and cross-polarized light.</p>
+              <details>
+                <summary>Methods &amp; results <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+                <div>
+                  <p>I grouped 59,477 grains from the LITHOS dataset by thin section so that each of the 509 sections appeared in only one split. Quartz made up 92% of the grains, so I used macro-F1 to give each mineral equal weight in the evaluation.</p>
+                  <p>After comparing three ways to weight the training loss, I improved <strong>validation macro-F1 from 0.420 to 0.661</strong>. The next steps are to fine-tune ResNet-18, inspect predictions with Grad-CAM and deploy a Streamlit demo.</p>
+                  <ul class="tags"><li>Python</li><li>PyTorch</li><li>CNN</li><li>Petrography</li></ul>
+                  <a class="text-link" href="https://github.com/TheGeoCoder/PetroVision" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                </div>
+              </details>
+            </article>
             <article data-reveal>
               <div class="figure" aria-hidden="true"><svg data-figure="terrain" viewBox="0 0 600 320"></svg></div>
-              <p class="byline mono"><b>02</b> Geospatial ML <span>2026 · Ongoing</span></p>
+              <p class="byline mono"><b>03</b> Geospatial ML <span>2026 · Ongoing</span></p>
               <h3>Mapping landslide susceptibility in Idukki</h3>
               <p>I combined terrain, rainfall, land cover, road distance and soil data on a 30 m grid to model which parts of Idukki, Kerala are most susceptible to landslides.</p>
               <details>
@@ -144,7 +159,7 @@
             </article>
             <article data-reveal>
               <div class="figure dark" aria-hidden="true"><svg data-figure="logs" viewBox="0 0 600 320"></svg></div>
-              <p class="byline mono"><b>03</b> Petrophysics &amp; ML <span>Aug 2026</span></p>
+              <p class="byline mono"><b>04</b> Petrophysics &amp; ML <span>Aug 2026</span></p>
               <h3>Predicting rock types from wireline logs</h3>
               <p>Using 118 sets of well logs from the FORCE 2020 dataset, I trained classifiers to identify rock types and tested them on wells held out of training.</p>
               <details>
@@ -159,7 +174,7 @@
             </article>
             <article data-reveal>
               <div class="figure" aria-hidden="true"><svg data-figure="mountains" viewBox="0 0 600 320"></svg></div>
-              <p class="byline mono"><b>04</b> Geochronology <span>May – Jul 2026</span></p>
+              <p class="byline mono"><b>05</b> Geochronology <span>May – Jul 2026</span></p>
               <h3>Tracing exhumation in the Lower Himalaya</h3>
               <p>At the Physical Research Laboratory in Ahmedabad, I studied how quickly rocks near the Parbati River cooled as erosion brought them closer to the surface.</p>
               <details>
@@ -173,7 +188,7 @@
             </article>
             <article data-reveal>
               <div class="figure" aria-hidden="true"><svg data-figure="strata" viewBox="0 0 600 320"></svg></div>
-              <p class="byline mono"><b>05</b> Field geology <span>Feb 2026</span></p>
+              <p class="byline mono"><b>06</b> Field geology <span>Feb 2026</span></p>
               <h3>Reading the rocks of the Dharwar Craton</h3>
               <p>During a week of field training in Hassan, Karnataka, I mapped outcrops and documented the boundaries between rock units in this ancient part of the Indian crust.</p>
               <details>

@@ -155,7 +155,47 @@
     return fig;
   }
 
-  const figures = { layers, terrain, logs, mountains, strata };
+  // A single thin section viewed under plane and crossed polarizers.
+  function minerals() {
+    const grains = [
+      'M-125 -125H-44L-29 -83 -56 -36 -103 -23 -125 -54Z',
+      'M-44 -125H34L55 -89 21 -51 -29 -83Z',
+      'M34 -125H125V-73L85 -49 55 -89Z',
+      'M-125 -54L-103 -23 -93 27 -125 61Z',
+      'M-103 -23L-56 -36 -35 -6 -60 47 -93 27Z',
+      'M-56 -36L-29 -83 21 -51 24 -24 -35 -6Z',
+      'M21 -51L55 -89 85 -49 74 -15 24 -24Z',
+      'M85 -49L125 -73V20L105 35 74 -15Z',
+      'M-35 -6L24 -24 74 -15 49 29 8 63 -44 39Z',
+      'M74 -15L105 35 81 76 49 29Z',
+      'M105 35L125 20V125H94L81 76Z',
+      'M49 29L81 76 94 125H30L8 63Z',
+      'M-44 39L8 63 30 125H-44L-61 83Z',
+      'M-125 61L-93 27 -60 47 -61 83 -44 125H-125Z',
+      'M-60 47L-35 -6 -44 39 -61 83Z'
+    ];
+    const plane = [paper, '#ccc9b4', '#dad9cc', '#90866a', '#dec8a3', '#eeeade', '#b18a5b',
+      paper, '#f6f3e8', '#dddccc', '#cec7b0', '#c2ae88', '#e6e1ce', '#dbdbcb', ink];
+    const crossed = ['#8a8b83', '#454942', paper, '#737775', '#d9944a', '#b4b5a8', orange,
+      '#989b90', 'url(#pv-twins)', '#3c413d', '#d1b382', '#757f7e', paper, '#303533', ink];
+    let fig = grid('#88877b', 32) + '<defs><clipPath id="pv-field">' +
+      circle(0, 0, 108, paper) + '</clipPath>' +
+      '<pattern id="pv-twins" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">' +
+      rect(0, 0, 17, 17, '#c1c6bf') + rect(0, 0, 9, 17, '#565c5b') +
+      rect(11, 0, 1, 17, paper) + '</pattern></defs>';
+    [plane, crossed].forEach((palette, i) => {
+      fig += '<g transform="translate(' + (163 + 274*i) + ' 143)">' +
+        circle(0, 0, 114, paper, ink) + '<g clip-path="url(#pv-field)">' +
+        circle(0, 0, 108, ink) + grains.map((d,j) => path(d, ink, 1.6, palette[j])).join('') +
+        '<g opacity=".58">' + path('M-102 -20L-76 -8 -87 8 -58 24M-28 -81L-4 -58 -8 -47 14 -32M-41 40L-15 78 -24 90 2 114M36 -45L58 -62M40 -41L61 -58M45 -37L66 -54', ink, 1.2) + '</g>' +
+        path('M-108 0H-82M108 0H82M0 -108V-82M0 108V82', ink, 1.4) +
+        '</g><text x="0" y="148" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="3" fill="' +
+        ink + '">' + (i ? 'XPL' : 'PPL') + '</text></g>';
+    });
+    return fig + path('M290 143h20m-10 -10v20', orange, 2);
+  }
+
+  const figures = { layers, minerals, terrain, logs, mountains, strata };
   for (const svg of document.querySelectorAll('[data-figure]')) {
     svg.innerHTML = figures[svg.dataset.figure]();
   }
