@@ -127,6 +127,8 @@
       ctx.drawImage(cache[i], 0, 0, width, height);
       return;
     }
+    // Shifting the two frames can leave edge pixels from the previous scroll position.
+    ctx.clearRect(0, 0, width, height);
     align(cache[i], marks[i], marks[i + 1], mix);
     ctx.globalAlpha = mix;
     align(cache[i + 1], marks[i + 1], marks[i], 1 - mix);
