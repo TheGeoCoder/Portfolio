@@ -19,6 +19,31 @@
   });
 
 
+  // Local previews start animated. Visitors can override their system preference
+  // for this site without changing motion settings in the rest of the browser.
+  const motion = document.querySelector('.motion');
+  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const preview = location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  let savedMotion;
+  try { savedMotion = localStorage.getItem('geocoder-motion'); } catch {}
+
+  function applyMotion() {
+    const full = savedMotion ? savedMotion === 'full' : preview || !systemMotion.matches;
+    root.dataset.motion = full ? 'full' : 'reduced';
+    motion.setAttribute('aria-checked', String(full));
+    motion.title = full ? 'Turn off scroll animations' : 'Turn on scroll animations';
+  }
+
+  applyMotion();
+  motion.hidden = false;
+  motion.addEventListener('click', () => {
+    savedMotion = root.dataset.motion === 'full' ? 'reduced' : 'full';
+    applyMotion();
+    try { localStorage.setItem('geocoder-motion', savedMotion); } catch {}
+  });
+  systemMotion.addEventListener('change', applyMotion);
+
   const menu = document.querySelector('.menu');
   const nav = document.getElementById('primary');
   const header = document.querySelector('.site-header');
@@ -37,7 +62,7 @@
     if (open) links[0].focus({ preventScroll: true });
   });
   document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) setMenu(false);
+    if (!menu.contains(e.target) && !motion.contains(e.target)) setMenu(false);
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) {
@@ -49,6 +74,9 @@
     if (!nav.contains(e.target) && e.target !== menu) setMenu(false);
   });
   new ResizeObserver(() => {
+    // Keep the same accessible switch in the menu on narrow screens.
+    if (menu.offsetWidth && !nav.contains(motion)) nav.append(motion);
+    if (!menu.offsetWidth && nav.contains(motion)) theme.before(motion);
     if (!menu.offsetWidth && nav.classList.contains('open')) setMenu(false);
   }).observe(menu);
 

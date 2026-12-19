@@ -2,14 +2,13 @@
 (() => {
   const root = document.documentElement;
   let reduced;
-  const large = matchMedia('(min-width: 761px) and (min-height: 560px)');
+  const large = matchMedia('(min-width: 761px) and (min-height: 420px)');
   const layout = document.querySelector('.work-layout');
   const plates = layout.querySelector('.plates');
   const studies = Array.from(layout.querySelectorAll('article'));
   const images = studies.map(article => article.querySelector('.figure'));
   const timeline = document.querySelector('.timeline');
   const dates = [...timeline.querySelectorAll('.mono')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = document.querySelector('#expertise');
   const globe = skills.querySelector('canvas');
   const ctx = globe.getContext('2d');
@@ -23,7 +22,7 @@
   // Move each existing SVG into the shared viewer only when there is enough
   // space. On phones the illustration stays inline with its study.
   function configure() {
-    reduced = !root.classList.contains('scrub');
+    reduced = root.dataset.motion === 'reduced';
     pinned = large.matches && !reduced;
     layout.classList.toggle('pinned', pinned);
     images.forEach((figure, i) => {
@@ -135,7 +134,7 @@
       return top + height / 2;
     });
     const end = stops[stops.length - 1];
-    const cursor = still.matches ? end : Math.min(innerHeight * .62, end);
+    const cursor = reduced ? end : Math.min(innerHeight * .62, end);
     const progress = Math.max(0, cursor - stops[0]);
     timeline.style.setProperty('--progress', progress + 'px');
     stops.forEach((stop, i) => timeline.children[i].classList.toggle('reached', stop <= cursor));
@@ -164,10 +163,9 @@
   }
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
-  still.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   new MutationObserver(palette).observe(root, { attributes:true, attributeFilter:['data-theme'] });
-  new MutationObserver(configure).observe(root, {attributes:true, attributeFilter:['class']});
+  new MutationObserver(configure).observe(root, {attributes:true, attributeFilter:['data-motion']});
   large.addEventListener('change', configure);
   palette();
   configure();

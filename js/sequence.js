@@ -8,7 +8,7 @@
   const intro = hero.querySelector('.intro');
   const actions = intro.querySelector('.actions');
   const bio = hero.querySelector('.bio');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
   const mobile = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1100px)');
   const ctx = frame.getContext('2d', {alpha: false});
   if (!ctx) return;
@@ -33,10 +33,8 @@
   const failed = new Set();
   const clamp = x => Math.min(1, Math.max(x, 0));
   const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
-  const localPreview = location.protocol === 'file:' ||
-    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   let enabled;
-  let fits = true;
+  let fits;
   let target = 0;
   let position = 0;
   let lastTime = 0;
@@ -74,12 +72,15 @@
       const img = new Image();
       pending.add(index);
       img.decoding = 'async';
-      img.src = poster.src.replace('001.jpg', String(index + 1).padStart(3, '0') + '.jpg');
-      img.decode().then(() => store(index, img)).catch(() => failed.add(index)).finally(() => {
+      function finish() {
+        if (img.naturalWidth) store(index, img);
+        else failed.add(index);
         pending.delete(index);
         if (Math.abs(index - position) < 1 || drawn !== position) schedule();
         load();
-      });
+      }
+      img.src = poster.src.replace('001.jpg', String(index + 1).padStart(3, '0') + '.jpg');
+      img.decode().then(finish, finish);
     }
   }
 
@@ -136,15 +137,12 @@
   }
 
   function compose(t) {
-    const exit = smooth((t - .24) / .13);
-    const enter = smooth((t - .35) / .14);
-    const pan = smooth((t - .28) / .55);
+    // Don't leave both captions faded out when the wheel stops mid-transition.
+    const about = enabled && fits && t >= .36;
+    const pan = .24 * t + .76 * smooth((t - .18) / .65);
     film.style.setProperty('--pan', pan);
-    intro.style.transform = 'translateY(' + (-exit * 16) + '%)';
-    intro.style.opacity = 1 - exit;
-    actions.inert = exit > .85;
-    bio.style.transform = enabled ? 'translateY(' + ((1 - enter) * 17) + '%)' : '';
-    bio.style.opacity = enabled ? enter : '';
+    hero.classList.toggle('show-bio', about);
+    actions.inert = about;
   }
 
   function render(now) {
@@ -153,8 +151,8 @@
       measure = false;
       const section = hero.getBoundingClientRect();
       const shot = scene.getBoundingClientRect();
-      const distance = section.height - shot.height;
-      const offset = shot.top - section.top;
+      const distance = fits ? section.height - shot.height : shot.height * .82;
+      const offset = fits ? shot.top - section.top : -section.top;
       offscreen = section.bottom <= 0 || section.top >= innerHeight;
       target = enabled && distance > 0 ? clamp(offset / distance) * last : 0;
     }
@@ -167,7 +165,10 @@
     position = snap ? target : position + delta * (1 - Math.exp(-elapsed / 65));
     lastTime = position === target ? 0 : now;
     if (delta || drawn < 0) compose(position / last);
-    paint(position);
+    // The first few source frames are nearly identical. Bring the turn forward
+    // on the first wheel movement but preserve both ends and reverse playback.
+    const t = position / last;
+    paint(position + 2.8 * (1 - Math.exp(-12 * t)) * (1 - t) ** 2);
     if (position !== target) schedule();
   }
 
@@ -180,13 +181,13 @@
     schedule();
   }
   function configure() {
-    // The local preview is explicitly for reviewing the scroll effect. A
-    // hosted copy respects visitors' reduced-motion preferences by default.
-    enabled = fits && (localPreview || !still.matches) && (!poster.complete || poster.naturalWidth > 0);
-    // Without animation the biography stays in normal reading order below the portrait.
-    const parent = enabled ? intro.parentElement : hero;
+    enabled = root.dataset.motion === 'full' && (!poster.complete || poster.naturalWidth > 0);
+    // Short windows keep both text blocks in normal reading order, while
+    // the portrait still responds to scrolling out of the scene.
+    const pinned = enabled && fits;
+    const parent = pinned ? intro.parentElement : hero;
     if (bio.parentElement !== parent) parent.append(bio);
-    document.documentElement.classList.toggle('scrub', enabled);
+    root.classList.toggle('scrub', pinned);
     drawn = -1;
     refresh();
     load();
@@ -205,7 +206,7 @@
   // scroll normally so the pinned header cannot obscure the second one.
   function checkSize() {
     const hasSpace = scene.offsetHeight <= innerHeight * 1.14;
-    if (enabled === undefined || fits !== hasSpace) {
+    if (fits !== hasSpace) {
       fits = hasSpace;
       configure();
     } else refresh();
@@ -220,7 +221,7 @@
   addEventListener('scroll', refresh, {passive: true});
   addEventListener('resize', checkSize);
   mobile.addEventListener('change', configure);
-  still.addEventListener('change', configure);
+  new MutationObserver(configure).observe(root, {attributes:true, attributeFilter:['data-motion']});
   new ResizeObserver(([entry]) => {
     scene.style.setProperty('--scene-height', entry.contentRect.height + 'px');
     checkSize();

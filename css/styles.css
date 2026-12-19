@@ -139,6 +139,36 @@ nav a::before {
 }
 nav a[aria-current]::before, nav a:hover::before { transform: scale(1); }
 .tools { gap: 1.45rem; }
+.motion {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: .88rem;
+  color: var(--body);
+}
+.motion:hover { color: var(--ink); }
+.motion span {
+  width: 2.15rem;
+  height: 1.25rem;
+  padding: .1875rem;
+  border-radius: 1rem;
+  background: var(--stroke);
+  transition: background .25s;
+}
+.motion span::before {
+  content: "";
+  display: block;
+  width: .875rem;
+  height: .875rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform .25s var(--easing);
+}
+.motion[aria-checked="true"] span { background: var(--accent); }
+.motion[aria-checked="true"] span::before { transform: translateX(.9rem); background: #111; }
+nav .motion { font-size: 1rem; margin-top: .55rem; }
 .menu, .mobile-contact { display: none; }
 .theme, #copy-email {
   display: grid;
@@ -168,12 +198,12 @@ nav a[aria-current]::before, nav a:hover::before { transform: scale(1); }
   overflow: hidden;
   overflow: clip;
 }
-.scrub #hero::after { content: ""; display: block; height: 123svh; }
+.scrub #hero::after { content: ""; display: block; height: 145svh; }
 .scrub .scene { position: sticky; top: min(0px, 100svh - var(--scene-height, 40rem)); }
 .sequence { position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; background: #090909; pointer-events: none; }
 .film {
   position: absolute;
-  height: min(90%, 61vw);
+  height: min(90%, 61vw, 100% - var(--header) + 1rem);
   aspect-ratio: 1920/814;
   bottom: 0;
   left: min(73%, 50% + 26rem);
@@ -197,6 +227,15 @@ h1 > span { display: block; }
 .lead { font-size: clamp(1.02rem, 1.31vw, 1.3rem); line-height: 1.6; max-width: min(26em, 90%); text-wrap: balance; letter-spacing: -.008em; }
 .actions { flex-wrap: wrap; gap: 2.1rem; margin-top: clamp(1.65rem, 2.6vw, 2.8rem); }
 .cover .bio { position: absolute; top: 50%; translate: 0 -50%; opacity: 0; pointer-events: none; }
+.scrub .intro, .scrub .cover .bio {
+  transition: opacity .16s ease, transform .35s var(--easing);
+}
+.scrub .cover .bio { transform: translateY(1.5rem); }
+.scrub .show-bio .intro { opacity: 0; transform: translateY(-1.5rem); pointer-events: none; }
+.scrub .show-bio .cover .bio { opacity: 1; transform: none; pointer-events: auto; }
+.scrub #hero:not(.show-bio) .intro, .scrub .show-bio .cover .bio {
+  transition-delay: .12s;
+}
 #hero > .bio { padding-block: clamp(3rem, 6vw, 6rem); border-top: 1px solid var(--edge); }
 @media (min-width: 761px) {
   #hero > .bio { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6%; align-items: center; }
@@ -254,7 +293,7 @@ h1 > span { display: block; }
   h1 { font-size: min(9.15vw, 5.9rem); }
 }
 /* Collapse navigation when its labels need more room, including large text. */
-@container toolbar (max-width: 42em) {
+@container toolbar (max-width: 49em) {
   .brand { font-size: min(1.15rem, 5.85vw); gap: .44em; }
   .brand svg { width: 1.53em; height: 1.53em; }
   .header-contact { display: none; }
@@ -283,13 +322,13 @@ h1 > span { display: block; }
   .js nav a { display: block; font-size: 1.15rem; }
   html:not(.js) nav { width: 100%; flex-wrap: wrap; gap: 0 .9rem; }
 }
-@media (max-width: 760px), (max-width: 50em) {
+@media (max-width: 760px), (max-width: 56em) {
   html:not(.js) .header-inner { height: auto; padding-block: 1rem; flex-wrap: wrap; gap: .5rem; }
   html:not(.js) .site-header { position: relative; }
 }
 @media (max-width: 519px), (max-width: 760px) and (min-height: 551px) {
   .scene { min-height: 100svh; grid-template-rows: minmax(16rem, 1fr) auto; }
-  .scrub #hero::after { height: 100svh; }
+  .scrub #hero::after { height: 110svh; }
   .cover { grid-row: 2; margin: 1rem auto 5.25rem; }
   .intro, .cover .bio { width: 100%; max-width: 31rem; margin-inline: auto; }
   .cover .bio { inset-inline: 0; }
@@ -385,6 +424,23 @@ html:not(.js) .figure { display: none; }
 #strata .byline span::before { content: ""; width: .46rem; height: .46rem; border-radius: 50%; background: var(--accent); }
 #strata h3 + p { text-wrap: balance; }
 #strata .btn { align-self: flex-start; }
+/* Keep each illustration beside its project even without the sticky gallery. */
+@media (min-width: 761px) {
+  .js .work-layout:not(.pinned) .projects { grid-template-columns: 1fr; }
+  .js .work-layout:not(.pinned) article {
+    display: grid;
+    grid-template-columns: 51% minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-content: start;
+  }
+  .js .work-layout:not(.pinned) .figure {
+    grid-area: 1 / 1 / 5 / 2;
+    align-self: start;
+    margin: 0;
+  }
+  .js .work-layout:not(.pinned) article > :not(.figure) { grid-column: 2; }
+  #strata .btn { justify-self: start; }
+}
 @media (hover:hover) {
   #strata .btn:hover .icon { transform: translate(3px, -3px); }
 }
@@ -394,7 +450,11 @@ html:not(.js) .figure { display: none; }
   position: sticky;
   top: max(var(--header) + 2rem, 50svh - min(11vw, 13rem));
 }
-.pinned .plates { aspect-ratio: 600/320; }
+.pinned .plates {
+  aspect-ratio: 600/320;
+  max-width: calc((100svh - var(--header) - 4rem) * 1.875);
+  margin-inline: auto;
+}
 .plates .figure { position: absolute; inset: 0; border-radius: 0; }
 .pinned .projects { display: block; }
 .pinned .projects article {
@@ -608,12 +668,10 @@ small { font-size: .88rem; color: var(--body); }
 @media (max-width: 370px) {
   .byline { letter-spacing: .02em; font-size: .6rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  details[open] > div { animation: rise .48s var(--easing); }
-  @keyframes rise { from { opacity: .35; transform: translateY(12px); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+html[data-motion="full"] { scroll-behavior: smooth; }
+[data-motion="full"] details[open] > div { animation: rise .48s var(--easing); }
+@keyframes rise { from { opacity: .35; transform: translateY(12px); } }
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  transition: none !important;
 }
 
